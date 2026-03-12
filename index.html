@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps Skills Self-Assessment</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f4f6f8; color: #222; line-height: 1.5; }
+
+  .container { max-width: 780px; margin: 0 auto; padding: 32px 24px 60px; }
+
+  header { text-align: center; margin-bottom: 32px; }
+  header h1 { font-size: 28px; color: #1B3A5C; margin-bottom: 6px; }
+  header p.sub { font-size: 14px; color: #666; font-style: italic; max-width: 600px; margin: 0 auto 20px; }
+
+  .name-date { display: flex; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+  .name-date label { font-weight: bold; font-size: 14px; color: #1B3A5C; }
+  .name-date input { border: none; border-bottom: 2px solid #ccc; background: transparent; font-size: 15px;
+    padding: 4px 0; outline: none; width: 100%; transition: border-color 0.2s; }
+  .name-date input:focus { border-color: #2E75B6; }
+  .name-date .field { flex: 1; min-width: 200px; }
+
+  section { margin-bottom: 36px; }
+  section h2 { font-size: 20px; color: #1B3A5C; border-bottom: 3px solid #2E75B6; padding-bottom: 6px;
+    margin-bottom: 20px; }
+
+  .scale-q { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px 20px;
+    margin-bottom: 16px; }
+  .scale-q .question { font-size: 14px; margin-bottom: 10px; color: #333; }
+  .scale-row { display: flex; align-items: center; gap: 0; }
+  .scale-label { font-size: 12px; color: #888; font-style: italic; }
+  .scale-label.low { text-align: right; width: 140px; min-width: 140px; padding-right: 12px; }
+  .scale-label.high { text-align: left; width: 140px; min-width: 140px; padding-left: 12px; }
+  .scale-options { display: flex; gap: 0; flex: 1; justify-content: center; }
+  .scale-options label { display: flex; flex-direction: column; align-items: center; cursor: pointer;
+    padding: 6px 14px; transition: all 0.15s; border-radius: 6px; }
+  .scale-options label:hover { background: #e8f0f8; }
+  .scale-options input[type="radio"] { display: none; }
+  .scale-options .circle { width: 28px; height: 28px; border: 2px solid #ccc; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 13px; color: #999;
+    transition: all 0.15s; margin-bottom: 2px; }
+  .scale-options input[type="radio"]:checked + .circle { border-color: #2E75B6; background: #2E75B6;
+    color: #fff; font-weight: bold; }
+  .scale-options .num { font-size: 11px; color: #aaa; }
+
+  .open-q { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px 20px;
+    margin-bottom: 16px; }
+  .open-q .question { font-size: 14px; margin-bottom: 8px; color: #333; }
+  .open-q .hint { font-size: 12px; color: #888; font-style: italic; margin-bottom: 8px; }
+  .open-q textarea { width: 100%; border: 1px solid #ddd; border-radius: 6px; padding: 10px;
+    font-family: Arial, sans-serif; font-size: 14px; resize: vertical; min-height: 60px;
+    transition: border-color 0.2s; outline: none; }
+  .open-q textarea:focus { border-color: #2E75B6; }
+  .open-q input[type="text"] { width: 100%; border: none; border-bottom: 1px solid #ddd;
+    font-size: 14px; padding: 6px 0; outline: none; transition: border-color 0.2s; }
+  .open-q input[type="text"]:focus { border-color: #2E75B6; }
+
+  .btn-row { text-align: center; margin-top: 40px; }
+  .btn-row button { background: #1B3A5C; color: #fff; border: none; padding: 14px 48px;
+    font-size: 16px; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
+  .btn-row button:hover { background: #2E75B6; }
+
+  .toast { display: none; position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background: #2E7D32; color: #fff; padding: 14px 32px; border-radius: 8px; font-size: 15px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2); z-index: 100; }
+  .toast.show { display: block; animation: fadeInOut 2.5s ease; }
+  @keyframes fadeInOut { 0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(20px); } }
+
+  @media print {
+    body { background: #fff; }
+    .container { padding: 0; }
+    .btn-row { display: none; }
+    .scale-options .circle { border: 2px solid #999; }
+    section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>DevOps Skills Self-Assessment</h1>
+    <p class="sub">This is not a test. There are no wrong answers. The goal is to understand where you are today so we can build an onboarding plan that starts in the right place. Be honest — overestimating wastes your time, underestimating wastes ours.</p>
+  </header>
+
+  <div class="name-date">
+    <div class="field"><label>Name</label><input type="text" id="name"></div>
+    <div class="field"><label>Date</label><input type="date" id="date"></div>
+  </div>
+
+  <!-- 1. COMMAND LINE & LINUX -->
+  <section>
+    <h2>1. Command Line & Linux</h2>
+    <div class="scale-q">
+      <div class="question">How comfortable are you working in a Linux terminal day-to-day?</div>
+      <div class="scale-row">
+        <span class="scale-label low">I avoid it</span>
+        <div class="scale-options" data-name="linux_terminal"></div>
+        <span class="scale-label high">It's home</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">Can you troubleshoot service issues on a Linux host (check logs, restart services, inspect ports)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Not really</span>
+        <div class="scale-options" data-name="linux_troubleshoot"></div>
+        <span class="scale-label high">Routinely</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">How familiar are you with package management (yum, apt, dnf)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">What's that</span>
+        <div class="scale-options" data-name="linux_pkg"></div>
+        <span class="scale-label high">Use it regularly</span>
+      </div>
+    </div>
+    <div class="open-q">
+      <div class="question">What Linux distributions have you worked with?</div>
+      <input type="text" placeholder="e.g., RHEL, Ubuntu, CentOS...">
+    </div>
+  </section>
+
+  <!-- 2. SCRIPTING -->
+  <section>
+    <h2>2. Scripting & Automation</h2>
+    <div class="scale-q">
+      <div class="question">How comfortable are you writing Bash scripts?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Copy/paste only</span>
+        <div class="scale-options" data-name="script_bash"></div>
+        <span class="scale-label high">Write from scratch</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">How comfortable are you writing Python scripts?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never used it</span>
+        <div class="scale-options" data-name="script_python"></div>
+        <span class="scale-label high">Write daily</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">Have you automated a manual process with a script before?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never</span>
+        <div class="scale-options" data-name="script_automated"></div>
+        <span class="scale-label high">Multiple times</span>
+      </div>
+    </div>
+    <div class="open-q">
+      <div class="question">Describe a task you automated (or wish you could automate):</div>
+      <textarea rows="3" placeholder="No wrong answers here..."></textarea>
+    </div>
+  </section>
+
+  <!-- 3. VERSION CONTROL -->
+  <section>
+    <h2>3. Version Control</h2>
+    <div class="scale-q">
+      <div class="question">How comfortable are you with Git (clone, branch, commit, push, merge)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never used it</span>
+        <div class="scale-options" data-name="vc_git"></div>
+        <span class="scale-label high">Daily driver</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">Have you used SVN?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never</span>
+        <div class="scale-options" data-name="vc_svn"></div>
+        <span class="scale-label high">Extensively</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">Have you participated in a code review or merge request workflow?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never</span>
+        <div class="scale-options" data-name="vc_review"></div>
+        <span class="scale-label high">Regularly</span>
+      </div>
+    </div>
+    <div class="open-q">
+      <div class="question">What version control tools have you used?</div>
+      <input type="text" placeholder="e.g., Git, SVN, Mercurial...">
+    </div>
+  </section>
+
+  <!-- 4. CI/CD -->
+  <section>
+    <h2>4. CI/CD & Build Pipelines</h2>
+    <div class="scale-q">
+      <div class="question">How familiar are you with CI/CD concepts (automated build, test, deploy)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Heard of it</span>
+        <div class="scale-options" data-name="cicd_concepts"></div>
+        <span class="scale-label high">Built pipelines</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">Have you worked with Jenkins, GitLab CI, GitHub Actions, or similar?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never</span>
+        <div class="scale-options" data-name="cicd_tools"></div>
+        <span class="scale-label high">Configured jobs</span>
+      </div>
+    </div>
+    <div class="open-q">
+      <div class="question">Describe any experience with build or deployment automation:</div>
+      <textarea rows="3" placeholder="Even small things count..."></textarea>
+    </div>
+  </section>
+
+  <!-- 5. CONTAINERS -->
+  <section>
+    <h2>5. Containers</h2>
+    <div class="scale-q">
+      <div class="question">How familiar are you with containers (Docker, Podman)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Not at all</span>
+        <div class="scale-options" data-name="cont_familiar"></div>
+        <span class="scale-label high">Build and run regularly</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">Have you written a Dockerfile or Containerfile?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never</span>
+        <div class="scale-options" data-name="cont_dockerfile"></div>
+        <span class="scale-label high">Multiple</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">Have you worked with a container registry?</div>
+      <div class="scale-row">
+        <span class="scale-label low">What's that</span>
+        <div class="scale-options" data-name="cont_registry"></div>
+        <span class="scale-label high">Push/pull regularly</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INFRASTRUCTURE -->
+  <section>
+    <h2>6. Infrastructure & Configuration</h2>
+    <div class="scale-q">
+      <div class="question">Have you used a configuration management tool (Ansible, Puppet, Chef, Salt)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never</span>
+        <div class="scale-options" data-name="infra_config"></div>
+        <span class="scale-label high">Write playbooks/recipes</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">How comfortable are you managing servers, networking, or firewall rules?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Not at all</span>
+        <div class="scale-options" data-name="infra_servers"></div>
+        <span class="scale-label high">It's my job</span>
+      </div>
+    </div>
+    <div class="open-q">
+      <div class="question">List any infrastructure tools you have experience with:</div>
+      <input type="text" placeholder="e.g., Ansible, Terraform, Puppet...">
+    </div>
+  </section>
+
+  <!-- 7. MONITORING -->
+  <section>
+    <h2>7. Monitoring & Observability</h2>
+    <div class="scale-q">
+      <div class="question">Have you worked with monitoring tools (Nagios, Prometheus, Grafana, Zabbix)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never</span>
+        <div class="scale-options" data-name="mon_tools"></div>
+        <span class="scale-label high">Set up dashboards</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">How do you typically find out a service is down?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Someone tells me</span>
+        <div class="scale-options" data-name="mon_detect"></div>
+        <span class="scale-label high">Alerts fire automatically</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CLUSTER -->
+  <section>
+    <h2>8. Cluster Computing</h2>
+    <div class="scale-q">
+      <div class="question">Have you worked with HTCondor, Slurm, PBS, or similar job schedulers?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never</span>
+        <div class="scale-options" data-name="cluster_sched"></div>
+        <span class="scale-label high">Administer a cluster</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">Have you submitted or managed batch jobs on a compute cluster?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never</span>
+        <div class="scale-options" data-name="cluster_batch"></div>
+        <span class="scale-label high">Regularly</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. DEVOPS PILLARS -->
+  <section>
+    <h2>9. The Four Pillars</h2>
+    <div class="open-q">
+      <div class="question" style="margin-bottom:4px;">We structure our DevOps work around four pillars. Rate how familiar you are with each, and how interested you are in growing there.</div>
+      <div class="hint">These will shape your onboarding priorities.</div>
+    </div>
+
+    <div class="scale-q">
+      <div class="question"><strong>Automation</strong> — scripting, CI/CD pipelines, eliminating manual toil</div>
+      <div class="scale-row">
+        <span class="scale-label low">New to me</span>
+        <div class="scale-options" data-name="pillar_auto_familiar"></div>
+        <span class="scale-label high">Strong foundation</span>
+      </div>
+      <div class="scale-row" style="margin-top:8px;">
+        <span class="scale-label low">Low interest</span>
+        <div class="scale-options" data-name="pillar_auto_interest"></div>
+        <span class="scale-label high">Very excited</span>
+      </div>
+    </div>
+
+    <div class="scale-q">
+      <div class="question"><strong>Infrastructure as Code</strong> — Ansible, Terraform, containers, reproducible environments</div>
+      <div class="scale-row">
+        <span class="scale-label low">New to me</span>
+        <div class="scale-options" data-name="pillar_iac_familiar"></div>
+        <span class="scale-label high">Strong foundation</span>
+      </div>
+      <div class="scale-row" style="margin-top:8px;">
+        <span class="scale-label low">Low interest</span>
+        <div class="scale-options" data-name="pillar_iac_interest"></div>
+        <span class="scale-label high">Very excited</span>
+      </div>
+    </div>
+
+    <div class="scale-q">
+      <div class="question"><strong>Observability</strong> — monitoring, dashboards, alerting, log analysis</div>
+      <div class="scale-row">
+        <span class="scale-label low">New to me</span>
+        <div class="scale-options" data-name="pillar_obs_familiar"></div>
+        <span class="scale-label high">Strong foundation</span>
+      </div>
+      <div class="scale-row" style="margin-top:8px;">
+        <span class="scale-label low">Low interest</span>
+        <div class="scale-options" data-name="pillar_obs_interest"></div>
+        <span class="scale-label high">Very excited</span>
+      </div>
+    </div>
+
+    <div class="scale-q">
+      <div class="question"><strong>Culture & Process</strong> — documentation, Agile workflows, team enablement, knowledge sharing</div>
+      <div class="scale-row">
+        <span class="scale-label low">New to me</span>
+        <div class="scale-options" data-name="pillar_culture_familiar"></div>
+        <span class="scale-label high">Strong foundation</span>
+      </div>
+      <div class="scale-row" style="margin-top:8px;">
+        <span class="scale-label low">Low interest</span>
+        <div class="scale-options" data-name="pillar_culture_interest"></div>
+        <span class="scale-label high">Very excited</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. NETWORKING & SECURITY -->
+  <section>
+    <h2>10. Networking & Security</h2>
+    <div class="scale-q">
+      <div class="question">How comfortable are you with networking fundamentals (DNS, proxies, firewall rules, ports)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Not confident</span>
+        <div class="scale-options" data-name="net_fundamentals"></div>
+        <span class="scale-label high">Configure routinely</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">Have you worked with certificates, key management, or TLS configuration?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never</span>
+        <div class="scale-options" data-name="net_certs"></div>
+        <span class="scale-label high">Manage regularly</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. ORCHESTRATION -->
+  <section>
+    <h2>11. Orchestration</h2>
+    <div class="scale-q">
+      <div class="question">How familiar are you with Kubernetes, OpenShift, or Docker Compose?</div>
+      <div class="scale-row">
+        <span class="scale-label low">No exposure</span>
+        <div class="scale-options" data-name="orch_k8s"></div>
+        <span class="scale-label high">Deploy and manage</span>
+      </div>
+    </div>
+    <div class="open-q">
+      <div class="question">Which orchestration or container management tools have you touched?</div>
+      <input type="text" placeholder="e.g., K8s, OpenShift, Compose, Swarm...">
+    </div>
+  </section>
+
+  <!-- 12. DOCUMENTATION & PROCESS -->
+  <section>
+    <h2>12. Documentation & Process</h2>
+    <div class="scale-q">
+      <div class="question">How often do you document your work (READMEs, runbooks, wikis)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Rarely</span>
+        <div class="scale-options" data-name="doc_habits"></div>
+        <span class="scale-label high">Everything I build</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">Have you worked in an Agile or Scrum workflow (sprints, standups, kanban)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never</span>
+        <div class="scale-options" data-name="doc_agile"></div>
+        <span class="scale-label high">Daily practice</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. CURRENT ROLE -->
+  <section>
+    <h2>13. Current Role</h2>
+    <div class="open-q">
+      <div class="question">What does a typical day look like for you right now?</div>
+      <div class="hint">What takes up most of your time? Where do you feel most/least effective?</div>
+      <textarea rows="3" placeholder=""></textarea>
+    </div>
+  </section>
+
+  <!-- 14. MISSION & PURPOSE -->
+  <section>
+    <h2>14. Mission & Purpose</h2>
+    <div class="open-q">
+      <div class="question">How keyed into the mission do you feel right now?</div>
+      <textarea rows="3" placeholder="Be honest — there's no wrong answer here."></textarea>
+    </div>
+    <div class="open-q">
+      <div class="question">How would you like that feeling to change, if at all?</div>
+      <textarea rows="3" placeholder=""></textarea>
+    </div>
+  </section>
+
+  <!-- 15. MENTORING STYLE -->
+  <section>
+    <h2>15. Mentoring Style</h2>
+    <div class="scale-q">
+      <div class="question">How would you like to be mentored?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Let me carve my own path; give me advice</span>
+        <div class="scale-options" data-name="mentor_style"></div>
+        <span class="scale-label high">Step-by-step vector with pulse checks</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. SIMULATION ENVIRONMENTS -->
+  <section>
+    <h2>16. Simulation Environments</h2>
+    <div class="scale-q">
+      <div class="question">Do you have experience with simulation environments (AFSIM, ITASE, NGTS)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">No exposure</span>
+        <div class="scale-options" data-name="sim_experience"></div>
+        <span class="scale-label high">Hands-on experience</span>
+      </div>
+    </div>
+    <div class="open-q">
+      <div class="question">Which simulation tools have you worked with, and in what capacity?</div>
+      <input type="text" placeholder="e.g., AFSIM scenario editing, ITASE test runs...">
+    </div>
+  </section>
+
+  <!-- 17. LOCAL LLMs -->
+  <section>
+    <h2>17. Local LLMs & AI Tools</h2>
+    <div class="scale-q">
+      <div class="question">How familiar are you with running large language models locally (e.g., Ollama, llama.cpp, vLLM)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never heard of it</span>
+        <div class="scale-options" data-name="llm_local"></div>
+        <span class="scale-label high">Run them regularly</span>
+      </div>
+    </div>
+    <div class="scale-q">
+      <div class="question">Have you used AI/LLM tools to assist your work (ChatGPT, Copilot, local models)?</div>
+      <div class="scale-row">
+        <span class="scale-label low">Never</span>
+        <div class="scale-options" data-name="llm_assist"></div>
+        <span class="scale-label high">Daily</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18. ORGANIZATIONAL ACCESS -->
+  <section>
+    <h2>18. Organizational Access</h2>
+    <div class="open-q">
+      <div class="question">Do you have an AAE account?</div>
+      <input type="text" placeholder="Yes / No / Pending...">
+    </div>
+    <div class="open-q">
+      <div class="question">Are you up to date with core service offerings and the MRE?</div>
+      <input type="text" placeholder="Yes / No / Partially...">
+    </div>
+  </section>
+
+  <!-- 19. HOW YOU WORK -->
+  <section>
+    <h2>19. How You Work Best</h2>
+    <div class="open-q">
+      <div class="question">When learning a new tool, what works best for you?</div>
+      <div class="hint">hands-on labs / reading docs / pairing with someone / video walkthroughs / structured class</div>
+      <input type="text" placeholder="Pick one or describe your own...">
+    </div>
+    <div class="open-q">
+      <div class="question">Do you prefer working from a detailed task list or figuring out the approach yourself?</div>
+      <input type="text" placeholder="">
+    </div>
+    <div class="open-q">
+      <div class="question">Is there anything specific in DevOps, automation, or infrastructure that you are excited to learn?</div>
+      <textarea rows="3" placeholder="What sounds interesting to you?"></textarea>
+    </div>
+  </section>
+
+  <!-- 20. GOALS -->
+  <section>
+    <h2>20. Goals</h2>
+    <div class="open-q">
+      <div class="question">Where do you see yourself in 2 years?</div>
+      <div class="hint">Stay deep technical, move toward team lead, specialize in a particular area, etc.</div>
+      <textarea rows="3" placeholder=""></textarea>
+    </div>
+    <div class="open-q">
+      <div class="question">Is there anything else you think would be helpful for me to know?</div>
+      <textarea rows="3" placeholder=""></textarea>
+    </div>
+  </section>
+
+  <div class="btn-row">
+    <button onclick="submitForm()">Submit</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Submitted — thanks!</div>
+<div class="toast" id="toast-error" style="background:#c62828;">Something went wrong — see console.</div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+  // ── EmailJS config ─────────────────────────────────────────────
+  // 1. Sign up free at https://www.emailjs.com
+  // 2. Add an Email Service (Gmail works) → copy the Service ID
+  // 3. Create an Email Template with variable {{results}} → copy the Template ID
+  // 4. Copy your Public Key from Account → General
+  // 5. Paste all three below:
+  const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
+  const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
+  const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+  // ───────────────────────────────────────────────────────────────
+
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+
+  // Build radio buttons for all scale questions
+  document.querySelectorAll('.scale-options').forEach(container => {
+    const name = container.dataset.name;
+    for (let i = 1; i <= 5; i++) {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = name;
+      input.value = i;
+      const circle = document.createElement('span');
+      circle.className = 'circle';
+      circle.textContent = i;
+      label.appendChild(input);
+      label.appendChild(circle);
+      container.appendChild(label);
+    }
+  });
+
+  // Collect all form data into a readable string
+  function collectResults() {
+    const lines = [];
+    const nameVal = document.getElementById('name').value || '(blank)';
+    const dateVal = document.getElementById('date').value || '(blank)';
+    lines.push(`Name: ${nameVal}`);
+    lines.push(`Date: ${dateVal}`);
+    lines.push('');
+
+    document.querySelectorAll('section').forEach(section => {
+      const heading = section.querySelector('h2');
+      if (!heading) return;
+      lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+      lines.push(heading.textContent);
+      lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+      // Scale questions
+      section.querySelectorAll('.scale-q').forEach(sq => {
+        const q = sq.querySelector('.question').textContent;
+        const checked = sq.querySelector('input[type="radio"]:checked');
+        const val = checked ? checked.value + ' / 5' : '(no answer)';
+        const low = sq.querySelector('.scale-label.low')?.textContent || '';
+        const high = sq.querySelector('.scale-label.high')?.textContent || '';
+        lines.push(`  Q: ${q}`);
+        lines.push(`  A: ${val}  (${low} ↔ ${high})`);
+        lines.push('');
+      });
+
+      // Open-ended questions
+      section.querySelectorAll('.open-q').forEach(oq => {
+        const q = oq.querySelector('.question').textContent;
+        const textarea = oq.querySelector('textarea');
+        const input = oq.querySelector('input[type="text"]');
+        const val = (textarea ? textarea.value : input ? input.value : '') || '(blank)';
+        lines.push(`  Q: ${q}`);
+        lines.push(`  A: ${val}`);
+        lines.push('');
+      });
+    });
+
+    return lines.join('\n');
+  }
+
+  function submitForm() {
+    const btn = document.querySelector('.btn-row button');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    const results = collectResults();
+    const nameVal = document.getElementById('name').value || 'Unknown';
+
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      from_name: nameVal,
+      results: results,
+      subject: `DevOps Skills Assessment — ${nameVal}`
+    }).then(() => {
+      btn.textContent = 'Sent!';
+      const toast = document.getElementById('toast');
+      toast.classList.remove('show');
+      void toast.offsetWidth;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }).catch(err => {
+      console.error('EmailJS error:', err);
+      btn.disabled = false;
+      btn.textContent = 'Submit';
+      const toast = document.getElementById('toast-error');
+      toast.classList.remove('show');
+      void toast.offsetWidth;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    });
+  }
+</script>
+</body>
+</html>
